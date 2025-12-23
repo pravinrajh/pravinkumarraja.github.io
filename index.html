@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pravinkumar Raja - Google Workspace Developer & Automation Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #38BDF8;
+            --secondary-color: #22C55E;
+            --dark-bg: #1e293b;
+            --darker-bg: #0f172a;
+            --light-text: #CBD5E1;
+            --white: #ffffff;
+            --accent: #86EFAC;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--darker-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 2rem;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
+            opacity: 0.1;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-info a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: var(--primary-color);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--darker-bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: var(--darker-bg);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: var(--dark-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--light-text);
+            font-size: 1.1rem;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--dark-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .skill-category h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-category i {
+            color: var(--primary-color);
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.5rem 0;
+            color: var(--light-text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list li::before {
+            content: '▹';
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 3px solid var(--darker-bg);
+        }
+
+        .timeline-content {
+            background: var(--dark-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .timeline-content h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .company {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .date {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .timeline-content ul li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-content ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--dark-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3);
+            border-color: var(--primary-color);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 2rem;
+            color: var(--darker-bg);
+        }
+
+        .project-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content p {
+            color: var(--light-text);
+            margin-bottom: 1rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid var(--primary-color);
+        }
+
+        .impact-metric {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--secondary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            font-weight: 600;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            background: var(--dark-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        .cert-card:hover {
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .cert-card i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .cert-card .cert-name {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .cert-card .cert-org {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* Education */
+        .education-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .education-card {
+            background: var(--dark-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .education-card h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .degree {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .institution {
+            color: var(--light-text);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: var(--dark-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .contact-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker-bg);
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        footer p {
+            color: var(--light-text);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .title {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .projects-grid,
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scroll offset for fixed nav */
+        section {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Pravinkumar Raja</h1>
+            <div class="title">Google Workspace Developer & Apps Script API Integration Specialist</div>
+            <p class="subtitle">GCP-focused DevOps Engineer specializing in automating complex workflows, building
+                scalable cloud solutions, and managing infrastructure as code. Proven track record of 60-80% efficiency
+                gains across projects.</p>
+
+            <div class="contact-info">
+                <a href="mailto:pravinrajh1@gmail.com"><i class="fas fa-envelope"></i> pravinrajh1@gmail.com</a>
+                <a href="tel:+919597953303"><i class="fas fa-phone"></i> +91 9597953303</a>
+                <a href="#" target="_blank"><i class="fas fa-map-marker-alt"></i> Chennai, India</a>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="https://topmate.io/pravinkumar_raja/" target="_blank" class="btn btn-primary">
+                    <i class="fas fa-calendar"></i> Book a Session
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i> Get in Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <p
+            style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.1rem; color: var(--light-text);">
+            Google Workspace Automation Engineer with 6+ years of experience, specializing in AppSheet application
+            development, Google Apps Script automation, API integrations, OAuth2 authentication, and workflow
+            transformation across HR, finance, procurement, and project operations.
+        </p>
+
+        <div class="about-content">
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Automated Workflows</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">AppSheet Applications</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">80%</div>
+                <div class="stat-label">Avg. Efficiency Gain</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Users Supported</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3><i class="fas fa-code"></i> Google Apps Script</h3>
+                <ul class="skill-list">
+                    <li>Advanced Sheets/Docs/Forms/Drive/Calendar automation</li>
+                    <li>PDF & email generation</li>
+                    <li>Custom HTML/CSS/JS web apps</li>
+                    <li>ERP/CRM REST API integrations</li>
+                    <li>OAuth 2.0 flows & Custom Functions</li>
+                    <li>Trigger-based automation</li>
+                    <li>Workspace admin automations</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-mobile-alt"></i> AppSheet Development</h3>
+                <ul class="skill-list">
+                    <li>Data Modeling & UX Design</li>
+                    <li>Workflow Automation</li>
+                    <li>Views, Slices, Actions, Security Filters</li>
+                    <li>AppSheet Bots & APIs</li>
+                    <li>AppSheet Expressions</li>
+                    <li>Optimized Data Models</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-cloud"></i> Google Cloud Platform</h3>
+                <ul class="skill-list">
+                    <li>Cloud Run & Cloud Functions</li>
+                    <li>Cloud Storage & Cloud SQL</li>
+                    <li>BigQuery Analytics</li>
+                    <li>VPC & IAM Security</li>
+                    <li>OAuth2 & JWT Authentication</li>
+                    <li>API Gateway</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-chart-line"></i> Data & Analytics</h3>
+                <ul class="skill-list">
+                    <li>Looker Studio Dashboards</li>
+                    <li>Power BI</li>
+                    <li>Google Analytics</li>
+                    <li>Custom Dashboard Development</li>
+                    <li>Real-time KPI tracking</li>
+                    <li>Data visualization</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-database"></i> Data & Cloud Integration</h3>
+                <ul class="skill-list">
+                    <li>Google Sheets & Cloud SQL (PostgreSQL)</li>
+                    <li>BigQuery</li>
+                    <li>RESTful APIs</li>
+                    <li>Google Workspace (Drive, Gmail, Calendar)</li>
+                    <li>Webhook integrations</li>
+                    <li>Third-party API consumption</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-laptop-code"></i> Development & Tools</h3>
+                <ul class="skill-list">
+                    <li>JavaScript, Python, SQL</li>
+                    <li>HTML5, CSS3</li>
+                    <li>Git version control</li>
+                    <li>Agile/Scrum methodologies</li>
+                    <li>ITIL Framework</li>
+                    <li>DevOps Concepts</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-shield-alt"></i> Authentication & Security</h3>
+                <ul class="skill-list">
+                    <li>OAuth2 Google Sign-in</li>
+                    <li>JWT session handling</li>
+                    <li>Role-based access control (RBAC)</li>
+                    <li>Secure API endpoints</li>
+                    <li>Row-level security</li>
+                    <li>IP checks & rate limiting</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-plug"></i> API Integrations</h3>
+                <ul class="skill-list">
+                    <li>WhatsApp API (Maytapi)</li>
+                    <li>ERP system integrations</li>
+                    <li>Gmail API</li>
+                    <li>Drive API</li>
+                    <li>Calendar API</li>
+                    <li>Custom REST APIs</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Professional Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Software Developer</h3>
+                    <div class="company">MIPL Groups</div>
+                    <div class="date">January 2023 - Present | Chennai, India</div>
+                    <ul>
+                        <li>Designed and deployed 10+ AppSheet applications for HR, Attendance, Material Tracking, GRN,
+                            Finance, and Project Management</li>
+                        <li>Developed 50+ Apps Script automation workflows, reducing manual effort across billing,
+                            purchase orders, reminders, and daily operations</li>
+                        <li>Built secure OAuth2 Apps Script APIs for authentication, role-based access (RBAC), and data
+                            handling</li>
+                        <li>Created custom HTML/JS/CSS web apps integrated with Apps Script backend</li>
+                        <li>Developed Looker Studio dashboards for project performance, material flow, attendance, and
+                            finance KPIs</li>
+                        <li>Conducted structured training workshops on Gmail, Drive, Sheets, AppSheet, and automation
+                            tools</li>
+                        <li>Reduced invoice processing time by 60% through Docs to PDF automation</li>
+                        <li>Automated billing & purchase workflows - 80% reduction in manual tasks</li>
+                        <li>Created centralized internal portal using Google Sites & AppSheet dashboards</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Operations Executive</h3>
+                    <div class="company">Vahan Technologies India Pvt. Ltd</div>
+                    <div class="date">May 2021 - August 2021 | Bangalore, India</div>
+                    <ul>
+                        <li>Trained recruitment partners on tools and process workflows</li>
+                        <li>Built automated reporting using Sheets and Apps Script</li>
+                        <li>Improved Zomato fulfilment in Chennai by 50% through workflow optimization</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Community Support Representative</h3>
+                    <div class="company">Uber Technologies, Inc</div>
+                    <div class="date">November 2019 - May 2021 | Chennai, India</div>
+                    <ul>
+                        <li>Supported Uber's Intercity and Uber Medic operations, achieving 95% customer satisfaction
+                            rate</li>
+                        <li>Led initiatives in Uber Rentals, contributing to 15% increase in regional service
+                            conversions</li>
+                        <li>Launched intercity operations in new Tier-2 cities, resulting in 12% quarterly growth</li>
+                        <li>Automated team productivity tracking using Google Apps Script and Sheets dashboards,
+                            reducing manual work by 40%</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Graduate Apprentice Trainee</h3>
+                    <div class="company">Tenneco Automotive India Pvt. Ltd</div>
+                    <div class="date">March 2017 - November 2018 | Hosur, India</div>
+                    <ul>
+                        <li>Managed production line operations and documentation</li>
+                        <li>Supported engineering teams with process training materials</li>
+                        <li>Coordinated cross-functional activities for efficient workflow</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>ERP Automation System</h3>
+                </div>
+                <div class="project-content">
+                    <p>Event-driven workflow automation system that automatically generates purchase orders and work
+                        orders by fetching data from Google Sheets, populating Word templates, and sending PDFs via
+                        email.</p>
+                    <div class="impact-metric">⚡ 80% automation of manual tasks | 60% faster invoice processing | 5s
+                        document generation | 100% error reduction</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Google Apps Script</span>
+                        <span class="tech-tag">Gmail API</span>
+                        <span class="tech-tag">Drive API</span>
+                        <span class="tech-tag">Google Sheets</span>
+                        <span class="tech-tag">Docs API</span>
+                        <span class="tech-tag">Cloud Storage</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Real Estate Sales Lifecycle Management</h3>
+                </div>
+                <div class="project-content">
+                    <p>A unified sales pipeline application built with Apps Script, HTML, and JS, using Cloud Storage
+                        for files and BigQuery for analytics. Embedded Looker dashboards provided real-time KPIs,
+                        showcasing full-stack and cloud integration capability.</p>
+                    <div class="impact-metric">⚡ Full-stack cloud integration | Real-time KPI tracking</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Apps Script</span>
+                        <span class="tech-tag">HTML/CSS/JS</span>
+                        <span class="tech-tag">Cloud Storage</span>
+                        <span class="tech-tag">BigQuery</span>
+                        <span class="tech-tag">Looker Studio</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>GRN (Goods Receipt Note) Tracker</h3>
+                </div>
+                <div class="project-content">
+                    <p>Web-based system syncing Google Sheets with real-time PDF generation, email alerts, and WhatsApp
+                        notifications. Demonstrates full-stack integration skills with modern web technologies.</p>
+                    <div class="impact-metric">⚡ Real-time tracking | Automated notifications | Zero manual errors</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">HTML/CSS/JS</span>
+                        <span class="tech-tag">Apps Script</span>
+                        <span class="tech-tag">Drive API</span>
+                        <span class="tech-tag">Gmail API</span>
+                        <span class="tech-tag">WhatsApp API</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Geo-Tracking Attendance App</h3>
+                </div>
+                <div class="project-content">
+                    <p>GPS-based attendance and site-visit logging system using Apps Script, with data logged to sheets
+                        and visualized in management dashboards. Enabled real-time field activity tracking.</p>
+                    <div class="impact-metric">⚡ 80% accuracy improvement | Real-time field tracking | 30% reduction in
+                        attendance inaccuracy</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Apps Script</span>
+                        <span class="tech-tag">Location Services</span>
+                        <span class="tech-tag">Looker Studio</span>
+                        <span class="tech-tag">Google Sheets</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Real-Time Analytics Dashboards</h3>
+                </div>
+                <div class="project-content">
+                    <p>Designed and deployed Looker Studio dashboards for operational intelligence across multiple
+                        teams. Created operational, financial, and project dashboards with real-time KPIs.</p>
+                    <div class="impact-metric">⚡ Single pane of glass | 80-20 intelligence principle | Proactive
+                        decision-making</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Looker Studio</span>
+                        <span class="tech-tag">BigQuery</span>
+                        <span class="tech-tag">Apps Script</span>
+                        <span class="tech-tag">Google Sheets</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>WhatsApp Automation Bot</h3>
+                </div>
+                <div class="project-content">
+                    <p>Developed a WhatsApp bot using Maytapi WhatsApp API with Google Apps Script integration for
+                        automated messaging and user interaction. Enabled real-time notifications and workflow
+                        efficiency.</p>
+                    <div class="impact-metric">⚡ Real-time notifications | Reduced manual communication | Improved
+                        workflow efficiency</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Apps Script</span>
+                        <span class="tech-tag">WhatsApp API</span>
+                        <span class="tech-tag">REST APIs</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Secure Authentication & Audit Logging System</h3>
+                </div>
+                <div class="project-content">
+                    <p>Production-grade employee portal with multi-layer authentication, OAuth2 Google Sign-In,
+                        JWT-based session management for 200+ users, and role-based access control (RBAC) for
+                        Admin/Manager/Lead/Employee levels.</p>
+                    <div class="impact-metric">⚡ Full audit logging | Row-level security | 200+ users supported</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Cloud Run</span>
+                        <span class="tech-tag">Cloud SQL</span>
+                        <span class="tech-tag">OAuth2</span>
+                        <span class="tech-tag">IAM</span>
+                        <span class="tech-tag">VPC</span>
+                        <span class="tech-tag">Apps Script</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Centralized Enterprise Dashboard (80-20 Intelligence)</h3>
+                </div>
+                <div class="project-content">
+                    <p>Single unified BigQuery dashboard connecting Finance, Projects, Operations & Procurement. 80% of
+                        business insights from 20% of key metrics with real-time sync via Apps Script, BigQuery, and
+                        Looker Studio.</p>
+                    <div class="impact-metric">⚡ Single pane of glass | Cross-functional insights | Real-time sync</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">BigQuery</span>
+                        <span class="tech-tag">Looker Studio</span>
+                        <span class="tech-tag">Apps Script</span>
+                        <span class="tech-tag">Data Integration</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <h2 class="section-title">Certifications & Credentials</h2>
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <a href="https://www.skills.google/public_profiles/ce869338-510e-4517-a488-df3ca4ad4359" target="_blank"
+                class="btn btn-primary" style="margin: 0 0.5rem;">
+                <i class="fab fa-google"></i> Google Skills Profile
+            </a>
+            <a href="https://www.credly.com/users/pravinkumar-raja/edit#credly" target="_blank"
+                class="btn btn-secondary" style="margin: 0 0.5rem;">
+                <i class="fas fa-certificate"></i> Credly Profile
+            </a>
+        </div>
+
+        <div class="cert-grid">
+            <div class="cert-card">
+                <i class="fab fa-google"></i>
+                <div>
+                    <div class="cert-name">Google AppSheet Specialization</div>
+                    <div class="cert-org">Google (In Progress)</div>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <i class="fas fa-code"></i>
+                <div>
+                    <div class="cert-name">Google App Script</div>
+                    <div class="cert-org">Udemy</div>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <i class="fas fa-chart-bar"></i>
+                <div>
+                    <div class="cert-name">Data Science Certification</div>
+                    <div class="cert-org">GUVI</div>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <i class="fab fa-aws"></i>
+                <div>
+                    <div class="cert-name">AWS and DevOps</div>
+                    <div class="cert-org">Coursera</div>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <i class="fab fa-facebook"></i>
+                <div>
+                    <div class="cert-name">Meta Front-End Developer Professional Certificate</div>
+                    <div class="cert-org">Meta (Coursera)</div>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <i class="fas fa-search"></i>
+                <div>
+                    <div class="cert-name">SEO with Squarespace</div>
+                    <div class="cert-org">Coursera</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="education-grid">
+            <div class="education-card">
+                <h3>IIT-M Advanced Programming</h3>
+                <div class="degree">Master Data Science</div>
+                <div class="institution">GUVI, Chennai | November 2024</div>
+            </div>
+
+            <div class="education-card">
+                <h3>Bachelor of Engineering</h3>
+                <div class="degree">Mechanical Engineering</div>
+                <div class="institution">Anna University, Chennai | August 2016</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto 3rem; font-size: 1.1rem;">
+            Interested in collaboration or have a project in mind? Feel free to reach out through any of these channels!
+        </p>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <a href="mailto:pravinrajh1@gmail.com">pravinrajh1@gmail.com</a>
+            </div>
+
+            <div class="contact-card">
+                <i class="fas fa-phone"></i>
+                <h3>Phone</h3>
+                <a href="tel:+919597953303">+91 9597953303</a>
+            </div>
+
+            <div class="contact-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3>TopMate</h3>
+                <a href="https://topmate.io/pravinkumar_raja/" target="_blank">Book a Session</a>
+            </div>
+
+            <div class="contact-card">
+                <i class="fab fa-google"></i>
+                <h3>Google Skills</h3>
+                <a href="https://www.skills.google/public_profiles/ce869338-510e-4517-a488-df3ca4ad4359"
+                    target="_blank">View Profile</a>
+            </div>
+
+            <div class="contact-card">
+                <i class="fas fa-certificate"></i>
+                <h3>Credly</h3>
+                <a href="https://www.credly.com/users/pravinkumar-raja/edit#credly" target="_blank">View Badges</a>
+            </div>
+
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Location</h3>
+                <p>Chennai, India</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Pravinkumar Raja. All rights reserved. | Google Workspace Developer & Automation Specialist</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .skill-category, .timeline-item, .stat-card, .cert-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
